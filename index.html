@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 Tahun Bersama Fairush</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&family=Playfair+Display:italic,wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fdf2f2;
+            scroll-behavior: smooth;
+        }
+        .font-romantic { font-family: 'Dancing Script', cursive; }
+        .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        .image-card {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .image-card:hover {
+            transform: scale(1.02) rotate(-1deg);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Player Style */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden text-gray-800">
+
+    <div id="hearts" class="fixed inset-0 z-0"></div>
+
+    <!-- Background Music -->
+    <div class="music-player">
+        <div class="glass p-3 rounded-full flex items-center gap-3 shadow-lg border border-pink-200">
+            <button id="playBtn" class="bg-pink-500 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors">
+                <span id="playIcon">▶</span>
+            </button>
+            <div class="text-xs pr-4">
+                <p class="font-bold text-pink-600">If I Had a Gun...</p>
+                <p class="text-gray-500 italic">Noel Gallagher</p>
+            </div>
+        </div>
+        <!-- Hidden Audio (Using YouTube as audio source) -->
+        <iframe id="youtubeAudio" width="0" height="0" src="https://www.youtube.com/embed/1NMUDb3Ewhs?enablejsapi=1" frameborder="0" allow="autoplay"></iframe>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Background using one of your Drive photos -->
+            <img src="https://lh3.googleusercontent.com/d/1xpXbMbc1cYP2dDU5CxnGloCHhioXJpTD" class="w-full h-full object-cover opacity-40 blur-[2px] scale-110" alt="Latar Belakang">
+        </div>
+        <div class="relative z-10 text-center px-6">
+            <span class="inline-block px-4 py-1 rounded-full bg-pink-100 text-pink-600 font-bold text-sm mb-4 tracking-widest uppercase animate-bounce">3 Tahun Yang Luar Biasa</span>
+            <h1 class="font-romantic text-6xl md:text-8xl text-pink-600 mb-6 drop-shadow-md">Fairush Sholichatun Nisa</h1>
+            <p class="text-xl md:text-2xl text-gray-700 font-light max-w-2xl mx-auto italic">"And I'll give you back the sun, and the moon, and the stars..."</p>
+            <div class="mt-10 flex flex-col md:flex-row gap-4 justify-center">
+                <button onclick="document.getElementById('surat').scrollIntoView()" class="bg-pink-500 text-white px-10 py-4 rounded-full shadow-xl hover:bg-pink-600 transition-all font-bold tracking-wide transform hover:-translate-y-1">Buka Suratku</button>
+                <button onclick="document.getElementById('galeri').scrollIntoView()" class="bg-white text-pink-500 px-10 py-4 rounded-full shadow-xl hover:bg-pink-50 transition-all border border-pink-100 font-bold transform hover:-translate-y-1">Lihat Kenangan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surat Cinta Section -->
+    <section id="surat" class="max-w-4xl mx-auto px-6 py-24 relative z-10">
+        <div class="glass p-8 md:p-16 rounded-[2rem] shadow-2xl fade-up">
+            <h2 class="font-romantic text-5xl text-pink-500 mb-10 text-center">Untuk Semesta Kecilku</h2>
+            <div class="space-y-8 text-lg leading-relaxed text-gray-700">
+                <p>
+                    Halo Sayang, <strong>Fairush Sholichatun Nisa</strong>. Tiga tahun berlalu, dan aku masih sering merasa bahwa memilikimu adalah sebuah keajaiban yang paling indah dalam hidupku. Terima kasih sudah mengizinkanku menjadi bagian dari duniamu selama 1.095 hari ini.
+                </p>
+                <p>
+                    Aku ingin kita tetap seperti ini—saling belajar, saling memaafkan, dan saling merangkul saat hari terasa berat. Kamu bukan hanya pasanganku, kamu adalah sahabat terbaikku, tempatku bercerita segala hal tanpa rasa takut.
+                </p>
+                <div class="py-6 flex justify-center">
+                    <!-- Your mirror selfie photo -->
+                    <img src="https://lh3.googleusercontent.com/d/1B4pZJVcUS_16Ol-ed-03nxNWwg54DW7U" class="w-72 h-96 object-cover rounded-2xl shadow-xl rotate-3 hover:rotate-0 transition-transform duration-500 border-[12px] border-white" alt="Foto Kita">
+                </div>
+                <p>
+                    <strong>Masa depan kita:</strong> Aku tidak menjanjikan jalan yang selalu mulus, tapi aku berjanji tidak akan pernah membiarkanmu berjalan sendirian. Mari kita buat lebih banyak kenangan hebat, petualangan baru, dan cerita cinta yang akan kita banggakan hingga hari tua nanti.
+                </p>
+                <p class="font-serif-italic text-2xl text-pink-600 text-center pt-6">
+                    "If I had a gun, I'd shoot a hole into the sun, and love would burn this city down for you."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Foto Gabungan -->
+    <section id="galeri" class="py-20 bg-pink-50 relative z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="font-romantic text-5xl text-pink-500 mb-16 text-center">Album Perjalanan Kita</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Foto Drive 1 (Bunga) -->
+                <div class="fade-up image-card">
+                    <div class="overflow-hidden rounded-lg mb-4 h-96">
+                        <img src="https://lh3.googleusercontent.com/d/1xpXbMbc1cYP2dDU5CxnGloCHhioXJpTD" class="w-full h-full object-cover" alt="Fairush dan Bunga">
+                    </div>
+                    <p class="text-center font-romantic text-2xl text-gray-500">Senyum Terindah</p>
+                </div>
+
+                <!-- Foto Drive 2 (Mirror Selfie) -->
+                <div class="fade-up image-card lg:mt-12">
+                    <div class="overflow-hidden rounded-lg mb-4 h-96">
+                        <img src="https://lh3.googleusercontent.com/d/1B4pZJVcUS_16Ol-ed-03nxNWwg54DW7U" class="w-full h-full object-cover" alt="Mirror Selfie">
+                    </div>
+                    <p class="text-center font-romantic text-2xl text-gray-500">Satu Frekuensi</p>
+                </div>
+
+                <!-- Foto Drive 3 (Lapangan/Event) -->
+                <div class="fade-up image-card">
+                    <div class="overflow-hidden rounded-lg mb-4 h-96">
+                        <img src="https://lh3.googleusercontent.com/d/1yf8gXXMWmQzUdxUd5iE-YEYU0XdJ8uHG" class="w-full h-full object-cover" alt="Momen Bersama">
+                    </div>
+                    <p class="text-center font-romantic text-2xl text-gray-500">Tumbuh Bersama</p>
+                </div>
+
+                <!-- Foto Upload 1 -->
+                <div class="fade-up image-card">
+                    <div class="overflow-hidden rounded-lg h-96">
+                        <img src="input_file_0.png" class="w-full h-full object-cover" alt="Memori 4">
+                    </div>
+                </div>
+
+                <!-- Foto Upload 2 -->
+                <div class="fade-up image-card lg:mt-12">
+                    <div class="overflow-hidden rounded-lg h-96">
+                        <img src="input_file_1.png" class="w-full h-full object-cover" alt="Memori 5">
+                    </div>
+                </div>
+
+                <!-- Foto Upload 3 -->
+                <div class="fade-up image-card">
+                    <div class="overflow-hidden rounded-lg h-96">
+                        <img src="input_file_2.png" class="w-full h-full object-cover" alt="Memori 6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-32 bg-white text-center px-6 relative z-10">
+        <div class="fade-up">
+            <h2 class="text-4xl font-bold mb-4">Selamat Hari Jadian, Sayang!</h2>
+            <p class="text-pink-500 font-romantic text-3xl mb-8">Fairush Sholichatun Nisa</p>
+            <p class="text-gray-400 text-sm">Tiga tahun yang hebat, dan selamanya untuk dijalani bersama.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animasi Hati Berjatuhan
+        const container = document.getElementById('hearts');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.innerHTML = ['❤️', '💖', '💗', '💕'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.top = '-50px';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // Efek Muncul Saat Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Kontrol Musik
+        let isPlaying = false;
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const youtube = document.getElementById('youtubeAudio');
+
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                // Mulai Putar (Menambahkan autoplay ke URL)
+                youtube.src += "&autoplay=1";
+                playIcon.innerText = "⏸";
+                playBtn.classList.replace('bg-pink-500', 'bg-gray-500');
+            } else {
+                // Berhenti (Menghapus autoplay dari URL)
+                youtube.src = youtube.src.replace("&autoplay=1", "");
+                playIcon.innerText = "▶";
+                playBtn.classList.replace('bg-gray-500', 'bg-pink-500');
+            }
+        });
+    </script>
+</body>
+</html>
